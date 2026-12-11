@@ -1,0 +1,87 @@
+{
+  "sources": [
+    {
+      "id": "s1",
+      "title": "s1",
+      "text": "Recovery took eight minutes.",
+      "url": "https://example.invalid/s1",
+      "personal": true,
+      "confidential": false
+    },
+    {
+      "id": "s2",
+      "title": "s2",
+      "text": " recovery took  eight MINUTES. ",
+      "url": "https://example.invalid/s2",
+      "personal": true,
+      "confidential": false
+    },
+    {
+      "id": "s3",
+      "title": "s3",
+      "text": "Private estimate.",
+      "url": "https://example.invalid/s3",
+      "personal": true,
+      "confidential": true
+    },
+    {
+      "id": "s4",
+      "title": "s4",
+      "text": "Workers resumed.",
+      "url": "https://example.invalid/s4",
+      "personal": true,
+      "confidential": false
+    }
+  ],
+  "drafts": [
+    {
+      "id": "d1",
+      "version": 1,
+      "approvedVersion": null,
+      "kind": "post",
+      "topic": "operations",
+      "target": null,
+      "risks": [],
+      "body": "Status update.\nWorkers resumed.",
+      "evidence": [
+        {
+          "claim": "eight minutes",
+          "sourceId": "s1",
+          "quote": "eight minutes"
+        },
+        {
+          "claim": "Eight minutes",
+          "sourceId": "s1",
+          "quote": "Eight minutes"
+        },
+        {
+          "claim": "Private estimate.",
+          "sourceId": "s3",
+          "quote": "Private estimate."
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "version": 1,
+      "approvedVersion": null,
+      "kind": "post",
+      "topic": "operations",
+      "target": null,
+      "risks": [],
+      "body": " workers RESUMED. \nAll clear.",
+      "evidence": [
+        {
+          "claim": "unknown",
+          "sourceId": "missing",
+          "quote": "unknown"
+        },
+        {
+          "claim": "Workers resumed.",
+          "sourceId": "s4",
+          "quote": "Workers resumed."
+        }
+      ]
+    }
+  ]
+}

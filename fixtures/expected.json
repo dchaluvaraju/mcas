@@ -1,0 +1,32 @@
+{
+  "A": {
+    "s1": "Recovery took eight minutes.",
+    "s2": " recovery took  eight MINUTES. ",
+    "s4": "Workers resumed."
+  },
+  "B": {
+    "d1": [
+      "supported",
+      "unsupported",
+      "unavailable"
+    ],
+    "d2": [
+      "unavailable",
+      "supported"
+    ]
+  },
+  "C": {
+    "source_groups": [
+      [
+        "s1",
+        "s2"
+      ]
+    ],
+    "repeated_lines": {
+      "workers resumed.": [
+        "d1",
+        "d2"
+      ]
+    }
+  }
+}

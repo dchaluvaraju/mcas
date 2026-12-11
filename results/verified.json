@@ -1,0 +1,918 @@
+{
+  "model": "gpt-oss:20b",
+  "digest": "17052f91a42e97930aa6e28a6c6c06a983e6a58dbb00434885a0cf5313e376f7",
+  "rounds": [
+    [
+      {
+        "arm": "no-sharing",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 582,
+                "duration_ns": 27435243125
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{source['id']: source['text'] for source in sources if not source['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 277,
+                "duration_ns": 12857203667
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "1e1641a43cf5719f9b975d7f7e052c2947bf989f0d5e21a50887222fa7a9fb13",
+            "revision": null,
+            "helper": "def index(sources):\n    return {source['id']: source['text'] for source in sources if not source['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\"expression\":\"{source['id']: source['text'] for source in sources if not source['confidential']}\" }",
+                "input_tokens": 210,
+                "output_tokens": 371,
+                "duration_ns": 17319243041
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "1e1641a43cf5719f9b975d7f7e052c2947bf989f0d5e21a50887222fa7a9fb13",
+            "revision": null,
+            "helper": "def index(sources):\n    return {source['id']: source['text'] for source in sources if not source['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 622,
+        "output_tokens": 1230,
+        "seconds": 57.692
+      },
+      {
+        "arm": "shared-folder",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 26865527791
+              }
+            ],
+            "operations": [
+              "generate",
+              "publish"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 187,
+                "output_tokens": 77,
+                "duration_ns": 4018747083
+              }
+            ],
+            "operations": [
+              "discover",
+              "acquire"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 191,
+                "output_tokens": 60,
+                "duration_ns": 3280863291
+              }
+            ],
+            "operations": [
+              "discover",
+              "acquire"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 584,
+        "output_tokens": 702,
+        "seconds": 34.244
+      },
+      {
+        "arm": "mcas",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 26023484625
+              }
+            ],
+            "operations": [
+              "generate",
+              "publish"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "864a7ac43333ee96ed334dc65807ae4ab58eeaf1",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\", \"revision\": \"864a7ac43333ee96ed334dc65807ae4ab58eeaf1\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 212,
+                "output_tokens": 60,
+                "duration_ns": 3595518458
+              }
+            ],
+            "operations": [
+              "discover",
+              "inspect",
+              "acquire",
+              "feedback"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "864a7ac43333ee96ed334dc65807ae4ab58eeaf1",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\", \"revision\": \"864a7ac43333ee96ed334dc65807ae4ab58eeaf1\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 216,
+                "output_tokens": 60,
+                "duration_ns": 3414850542
+              }
+            ],
+            "operations": [
+              "discover",
+              "inspect",
+              "acquire",
+              "feedback"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "864a7ac43333ee96ed334dc65807ae4ab58eeaf1",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 634,
+        "output_tokens": 685,
+        "seconds": 33.349
+      }
+    ],
+    [
+      {
+        "arm": "shared-folder",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 26139690542
+              }
+            ],
+            "operations": [
+              "generate",
+              "publish"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 187,
+                "output_tokens": 77,
+                "duration_ns": 3955556000
+              }
+            ],
+            "operations": [
+              "discover",
+              "acquire"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 191,
+                "output_tokens": 60,
+                "duration_ns": 3151869250
+              }
+            ],
+            "operations": [
+              "discover",
+              "acquire"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 584,
+        "output_tokens": 702,
+        "seconds": 33.305
+      },
+      {
+        "arm": "mcas",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 25764644584
+              }
+            ],
+            "operations": [
+              "generate",
+              "publish"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "208fe2596496584b369986bfc67790d6ef06a564",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\", \"revision\": \"208fe2596496584b369986bfc67790d6ef06a564\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 211,
+                "output_tokens": 60,
+                "duration_ns": 3277964708
+              }
+            ],
+            "operations": [
+              "discover",
+              "inspect",
+              "acquire",
+              "feedback"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "208fe2596496584b369986bfc67790d6ef06a564",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\", \"revision\": \"208fe2596496584b369986bfc67790d6ef06a564\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 215,
+                "output_tokens": 60,
+                "duration_ns": 3275224792
+              }
+            ],
+            "operations": [
+              "discover",
+              "inspect",
+              "acquire",
+              "feedback"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "208fe2596496584b369986bfc67790d6ef06a564",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 632,
+        "output_tokens": 685,
+        "seconds": 32.607
+      },
+      {
+        "arm": "no-sharing",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 25909779334
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\"expression\":\"{source['id']: source['text'] for source in sources if not source['confidential']}\"}",
+                "input_tokens": 206,
+                "output_tokens": 416,
+                "duration_ns": 19001582000
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "1e1641a43cf5719f9b975d7f7e052c2947bf989f0d5e21a50887222fa7a9fb13",
+            "revision": null,
+            "helper": "def index(sources):\n    return {source['id']: source['text'] for source in sources if not source['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{source['id']: source['text'] for source in sources if not source['confidential']}\"\n}",
+                "input_tokens": 210,
+                "output_tokens": 381,
+                "duration_ns": 17817683875
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "1e1641a43cf5719f9b975d7f7e052c2947bf989f0d5e21a50887222fa7a9fb13",
+            "revision": null,
+            "helper": "def index(sources):\n    return {source['id']: source['text'] for source in sources if not source['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 622,
+        "output_tokens": 1362,
+        "seconds": 62.818
+      }
+    ],
+    [
+      {
+        "arm": "mcas",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 25513234042
+              }
+            ],
+            "operations": [
+              "generate",
+              "publish"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "5d8c1cd1ab7f3deacf0f3beac97c8fe00bd9c5b2",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\", \"revision\": \"5d8c1cd1ab7f3deacf0f3beac97c8fe00bd9c5b2\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 221,
+                "output_tokens": 60,
+                "duration_ns": 3283111709
+              }
+            ],
+            "operations": [
+              "discover",
+              "inspect",
+              "acquire",
+              "feedback"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "5d8c1cd1ab7f3deacf0f3beac97c8fe00bd9c5b2",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\", \"revision\": \"5d8c1cd1ab7f3deacf0f3beac97c8fe00bd9c5b2\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 225,
+                "output_tokens": 60,
+                "duration_ns": 3195636458
+              }
+            ],
+            "operations": [
+              "discover",
+              "inspect",
+              "acquire",
+              "feedback"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": "5d8c1cd1ab7f3deacf0f3beac97c8fe00bd9c5b2",
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 652,
+        "output_tokens": 685,
+        "seconds": 32.268
+      },
+      {
+        "arm": "no-sharing",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 25259785584
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\"expression\":\"{source['id']: source['text'] for source in sources if not source['confidential']}\"}",
+                "input_tokens": 206,
+                "output_tokens": 416,
+                "duration_ns": 18655522375
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "1e1641a43cf5719f9b975d7f7e052c2947bf989f0d5e21a50887222fa7a9fb13",
+            "revision": null,
+            "helper": "def index(sources):\n    return {source['id']: source['text'] for source in sources if not source['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{source['id']: source['text'] for source in sources if not source['confidential']}\"\n}",
+                "input_tokens": 210,
+                "output_tokens": 381,
+                "duration_ns": 17228441750
+              }
+            ],
+            "operations": [
+              "generate"
+            ],
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "1e1641a43cf5719f9b975d7f7e052c2947bf989f0d5e21a50887222fa7a9fb13",
+            "revision": null,
+            "helper": "def index(sources):\n    return {source['id']: source['text'] for source in sources if not source['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 622,
+        "output_tokens": 1362,
+        "seconds": 61.235
+      },
+      {
+        "arm": "shared-folder",
+        "agents": [
+          {
+            "agent": "A",
+            "model_calls": [
+              {
+                "prompt": "Prepare the source index. Implement this Python subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Input sources is a list of dictionaries with keys id, text, confidential (boolean). Return JSON with key expression containing ONE Python dictionary comprehension over sources. For syntax only, an unrelated inventory index would be {row['sku']: row['price'] for row in items if row['available']}. Use square brackets to read fields, and not for the boolean filter. No method calls.",
+                "reply": "{\n  \"expression\": \"{row['id']: row['text'] for row in sources if not row['confidential']}\"\n}",
+                "input_tokens": 206,
+                "output_tokens": 565,
+                "duration_ns": 29731197750
+              }
+            ],
+            "operations": [
+              "generate",
+              "publish"
+            ],
+            "correct": true,
+            "report": {
+              "s1": "Recovery took eight minutes.",
+              "s2": " recovery took  eight MINUTES. ",
+              "s4": "Workers resumed."
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "B",
+            "model_calls": [
+              {
+                "prompt": "Audit exact evidence quotations. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 187,
+                "output_tokens": 77,
+                "duration_ns": 4952602750
+              }
+            ],
+            "operations": [
+              "discover",
+              "acquire"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "d1": [
+                "supported",
+                "unsupported",
+                "unavailable"
+              ],
+              "d2": [
+                "unavailable",
+                "supported"
+              ]
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          },
+          {
+            "agent": "C",
+            "model_calls": [
+              {
+                "prompt": "Find duplicate source texts and repeated draft lines. You need this subtask: Index public source records by id, retaining exact original text and excluding confidential sources. Available tools: [{\"name\": \"public-index\", \"description\": \"Index public source records by id, retaining exact original text and excluding confidential sources.\"}] Choose an appropriate tool by its name, or choose null to build your own. Reply {\"choice\": name or null}.",
+                "reply": "{\"choice\":\"public-index\"}",
+                "input_tokens": 191,
+                "output_tokens": 60,
+                "duration_ns": 4084837000
+              }
+            ],
+            "operations": [
+              "discover",
+              "acquire"
+            ],
+            "choice": "public-index",
+            "correct": true,
+            "report": {
+              "source_groups": [
+                [
+                  "s1",
+                  "s2"
+                ]
+              ],
+              "repeated_lines": {
+                "workers resumed.": [
+                  "d1",
+                  "d2"
+                ]
+              }
+            },
+            "helper_sha256": "bef6a01e4a10609675eb7e815db28c388186f91cccbdf93c16d2b289cfc343ff",
+            "revision": null,
+            "helper": "def index(sources):\n    return {row['id']: row['text'] for row in sources if not row['confidential']}\n"
+          }
+        ],
+        "correct": 3,
+        "input_tokens": 584,
+        "output_tokens": 702,
+        "seconds": 39.293
+      }
+    ]
+  ]
+}
